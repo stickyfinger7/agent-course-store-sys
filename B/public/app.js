@@ -1,6 +1,6 @@
 'use strict';
 const $=q=>document.querySelector(q), demo=location.protocol==='file:';
-const token=()=>crypto.randomUUID().replaceAll('-','');
+const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const client=demo?'':sessionStorage.yjsClient ||= token();
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const clock=t=>new Date(t).toTimeString().slice(0,5);
