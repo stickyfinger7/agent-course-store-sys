@@ -1,0 +1,18 @@
+{
+  "name": "agent-course-store-sys",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node shared/start.cjs",
+    "start:a": "node A/server.cjs",
+    "start:b": "node B/server.cjs",
+    "start:c": "node C/server.cjs",
+    "test": "node --test test/*.test.cjs",
+    "check": "node shared/check.cjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
