@@ -73,7 +73,8 @@ async function handleC({ method, action, rev, body, read, write }) {
   return { ...state, message };
 }
 
-start('C', __dirname, handleC).catch(e => {
+module.exports = handleC;
+if (require.main === module) start('C', __dirname, handleC).catch(e => {
   console.error('启动失败，请检查配置、网络、端口及数据库。', e.code || e.message);
   process.exitCode = 1;
 });

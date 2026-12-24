@@ -16,7 +16,7 @@ function ticket(o){
  const action=['接单','叫号','确认取走'][o.status];
  const lines=o.lines.map(l=>'<h3><span>× '+esc(l.qty)+'</span>'+esc(state.menu[l.product][0])+'</h3><em>'+esc(l.sugar)+'</em>'+esc(l.ice)).join('');
  return '<article data-id="'+esc(o.no)+'"><div><strong>'+esc(o.no)+'</strong><small>'+clock(o.time)+' · '+esc(o.cups)+' 杯</small></div>'+lines+
- (action?'<footer>'+(o.status===0?'<button class="cancel" data-to="4">取消</button>':'')+'<button class="act" data-to="'+(o.status+1)+'">'+action+'</button></footer>':'')+'</article>';
+ (action?'<footer>'+(demo&&o.status===0?'<button class="cancel" data-to="4">取消</button>':'')+'<button class="act" data-to="'+(o.status+1)+'">'+action+'</button></footer>':'')+'</article>';
 }
 function lock(){
  document.querySelectorAll('#board button,#toggle').forEach(b=>b.disabled=busy||!online);
@@ -36,7 +36,7 @@ function render(){
 }
 async function request(action,data){
  const rev=!data&&state?'&rev='+encodeURIComponent(state.rev):'';
- const r=await fetch('api/'+action+'?client='+client+rev,{signal:AbortSignal.timeout(10000),...(data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,key:token()})}:{})});
+ const r=await fetch('api/'+action+'?role=bar&client='+client+rev,{signal:AbortSignal.timeout(10000),...(data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,client,key:token()})}:{})});
  const result=await r.json();
  if(!r.ok)throw Error(result.error||'请求失败');
  return result;
