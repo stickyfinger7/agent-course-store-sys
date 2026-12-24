@@ -13,7 +13,7 @@ const ports = { A: 8101, B: 8102, C: 8103 };
 const actions = { A: ['orders', 'status'], B: ['status', 'open'], C: ['buy', 'receipt', 'waste', 'count'] };
 const token = /^[a-zA-Z0-9]{12,64}$/;
 const files = new Map([
-  ['index.html', 'text/html'], ['app.js', 'text/javascript'],
+  ['index.html', 'text/html'], ['app.js', 'text/javascript'], ['rules.js', 'text/javascript'],
   ['catalog.js', 'text/javascript'], ['style.css', 'text/css'],
 ]);
 
@@ -59,8 +59,8 @@ function session(req, res, service) {
 async function route(req, res, { service, dir, handler, pool, base }) {
   const { method, headers } = req;
   const port = req.socket.localPort;
-  if (!['127.0.0.1:' + port, 'localhost:' + port].includes(headers.host) ||
-      (method === 'POST' && headers.origin !== 'http://' + headers.host)) fail(403, '请从本端页面访问');
+  if (process.env.YJS_HOST !== '0.0.0.0' && (!['127.0.0.1:' + port, 'localhost:' + port].includes(headers.host) ||
+      (method === 'POST' && headers.origin !== 'http://' + headers.host))) fail(403, '请从本端页面访问');
   const { pathname, searchParams } = new URL(req.url, 'http://' + headers.host);
   if (!pathname.startsWith(base)) fail(404, '请使用启动窗口中的完整网址');
   const name = pathname.slice(base.length);
@@ -70,6 +70,9 @@ async function route(req, res, { service, dir, handler, pool, base }) {
     if (service === 'A' && !name) return send(res, 200, { service, message: '顾客点单 API 已启动' });
     if (/^images\/(milk|coffee|fruit)\.png$/.test(name)) {
       return send(res, 200, await readFile(path.join(__dirname, name)), 'image/png');
+    }
+    if (/^images\/[0-2]\.png$/.test(name)) {
+      return send(res, 200, await readFile(path.join(dir, 'public', name)), 'image/png');
     }
     const file = name || 'index.html';
     if (!files.has(file)) fail(404, '文件不存在');
@@ -121,7 +124,7 @@ async function start(service, dir, handler, options = {}) {
   });
   try {
     await db.health(pool, service);
-    server.listen(port, '127.0.0.1');
+    server.listen(port, process.env.YJS_HOST || '127.0.0.1');
     await once(server, 'listening');
   } catch (err) {
     await pool.end();
@@ -134,3 +137,5 @@ async function start(service, dir, handler, options = {}) {
 }
 
 module.exports = start;
+
+
