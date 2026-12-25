@@ -1,0 +1,14 @@
+services:
+  yjs-showcase:
+    build:
+      context: ./showcase
+      dockerfile: Dockerfile
+    image: yjs-showcase:v1
+    container_name: yjs-store-01
+    ports:
+      - "8188:8188"
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=8188
+    restart: unless-stopped

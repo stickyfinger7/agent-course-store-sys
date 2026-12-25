@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>有间山 · 01 店｜门店工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/lucide.min.js"></script>
+  <script defer src="/vendor/Sortable.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body data-view="all" class="directing">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="seal" viewBox="0 0 50 50">
+        <circle cx="25" cy="25" r="24" fill="#204c3e"/>
+        <circle cx="31" cy="13" r="3.5" fill="#e6bb77"/>
+        <g fill="none" stroke="#fff8e7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 30Q13 26 20 14Q25 25 35 29M10 34Q18 31 22 24M16 37Q26 33 33 21L44 30M24 39Q33 36 36 30L41 34"/>
+        </g>
+      </symbol>
+      <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#83a193"/><stop offset="1" stop-color="#e4eae0" stop-opacity=".25"/>
+      </linearGradient>
+      <symbol id="pine" viewBox="0 0 24 50">
+        <path fill="currentColor" d="M12 0L7 15l3-1-6 11 4-1-6 10 5-2-7 11 11-4v11h2V39l11 4-7-11 5 2-6-10 4 1-6-11 3 1Z"/>
+      </symbol>
+      <symbol id="hills" viewBox="0 0 600 190">
+        <path fill="url(#wash)" opacity=".38" d="M0 98Q40 87 69 70L90 64 136 35 152 32 175 14 194 25 211 30 265 62 280 60 320 76 373 55 394 59 440 40 471 47 534 27 559 39 600 41V190H0Z"/>
+        <path fill="url(#wash)" opacity=".58" d="M0 66L30 59 57 70 72 68 145 96Q176 118 207 103L266 81 279 83 329 59 348 54 385 29 407 21 461 54 500 63 515 76 600 92V190H0Z"/>
+        <path fill="url(#wash)" d="M0 110L65 91 110 103 142 103 209 133 237 130 284 111 333 106 377 90 398 96 451 73 482 70 524 56 600 76V190H0Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <svg class="mist" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+    <use href="#hills" width="960" height="304"/>
+    <use href="#hills" width="960" height="304" transform="translate(1660 55) scale(-1 1)"/>
+  </svg>
+  <header class="bar">
+    <div class="brand row"><svg><use href="#seal"/></svg><strong>有间山</strong><span>· 01 店</span></div>
+    <button id="open" data-do="open" role="switch"></button>
+    <nav class="row" aria-label="展示视图">
+      <button data-view="all" class="selected"><i data-lucide="panels-top-left"></i>三端同屏全景</button>
+      <button data-view="a">A 顾客点单</button>
+      <button data-view="b">B 吧台工作台</button>
+      <button data-view="c">C 仓储库存</button>
+    </nav>
+    <div id="metrics" class="row"></div>
+    <button class="gold" id="script" data-do="director"><i data-lucide="clapperboard"></i>第 29 页验收剧本</button>
+    <button data-do="reset" class="plain"><i data-lucide="rotate-ccw"></i>重置</button>
+  </header>
+  <main>
+    <section id="customer">
+      <div class="section-head">
+        <h2><b>A</b>顾客点单</h2>
+        <button class="plain" data-view="a" title="放大顾客点单" aria-label="放大顾客点单"><i data-lucide="maximize-2"></i></button>
+      </div>
+      <div class="phone">
+        <div class="system row"><strong id="time"></strong><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></div>
+        <div id="mobile"></div>
+        <div id="sheet"></div>
+      </div>
+    </section>
+    <section id="analysis" class="paper"></section>
+    <section id="barista" class="paper">
+      <div class="section-head">
+        <h2><b>B</b>吧台工作台</h2>
+        <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="搜索单号" aria-label="搜索单号"></label>
+        <button id="pause" data-do="open"></button>
+      </div>
+      <div id="board"></div>
+    </section>
+    <section id="warehouse" class="paper">
+      <div class="section-head">
+        <h2><b>C</b>仓储库存</h2>
+        <button class="plain" data-view="c">仓储管理<i data-lucide="arrow-up-right"></i></button>
+        <div id="tabs" class="row"></div>
+      </div>
+      <div id="inventory"></div>
+    </section>
+  </main>
+  <aside id="director" aria-label="第 29 页标准验收剧本"></aside>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status"></div>
+  <div id="offline" hidden>正在重新连接门店服务…</div>
+</body>
+</html>
