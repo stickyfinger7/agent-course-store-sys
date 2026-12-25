@@ -412,7 +412,7 @@ modal.onsubmit=e=>{
 };
 const scenes=['基准重置','双杯下单','出杯取餐','再下一单','取消退库'];
 function director() {
-  $('#script').setAttribute('aria-expanded',document.body.classList.contains('directing'));
+  $('#script')?.setAttribute('aria-expanded',document.body.classList.contains('directing'));
   $('#director').innerHTML=`<div class="director-title">${icon('clapperboard')}<div>第 29 页<small>标准验收剧本</small></div></div>
     <button class="play primary" data-do="play" ${running&&!playing?'disabled':''}>${playing?icon('pause')+'暂停':icon('play')+(step===4?'重新连播':step>0?'继续连播':'自动连播')}</button>
     <div class="steps row">${scenes.map((x,i)=>`<button data-step="${i}" class="${i<step?'past':chosen(i===step)}" title="重放至${x}" ${running?'disabled':''}>
@@ -552,7 +552,12 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && sheet && !modal.open) {sheet='';drawSheet();}
+  if(e.shiftKey && e.key.toLowerCase()==='d' && !e.target.closest('input,textarea,select')) {
+    e.preventDefault(); actions.director(); director(); paint();
+  }
 });
+$('.brand')?.addEventListener('dblclick',()=>{ actions.director(); director(); paint(); });
+if (new URLSearchParams(location.search).has('demo')) document.body.classList.add('directing');
 function tick(){ $('#time').textContent=clock(Date.now()); }
 tick(); setInterval(tick,10000);
 async function connect() {
