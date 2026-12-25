@@ -357,6 +357,19 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+server.on('error', err => {
+  if (err && err.code === 'EADDRINUSE') {
+    const url = `http://127.0.0.1:${PORT}/`;
+    console.log(`\n[提示] 端口 ${PORT} 已有门店服务在运行，可直接访问: ${url}\n`);
+    if (process.argv.includes('--open')) {
+      exec(`start "" "${url}"`);
+    }
+    process.exit(0);
+  }
+  console.error('服务启动异常:', err.message || err);
+  process.exit(1);
+});
+
 server.listen(PORT, HOST, () => {
   const url = `http://127.0.0.1:${PORT}/`;
   console.log(`\n==================================================`);
